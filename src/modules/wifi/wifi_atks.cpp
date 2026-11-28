@@ -94,7 +94,7 @@ static inline size_t prepareBeaconPacket(
     return 38 + ssidLen + BEACON_TAIL_LEN;
 }
 
-const uint8_t channels[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
+const uint8_t channels[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
 uint8_t channelIndex = 0;
 uint8_t wifi_channel = 1;
 

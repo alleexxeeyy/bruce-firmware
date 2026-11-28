@@ -121,7 +121,7 @@ void beacon_task(void *pvParameters) {
     // Primary channels
     const uint8_t channels_primary[] = {1, 6, 11};
     // All channels
-    const uint8_t channels_all[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
+    const uint8_t channels_all[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
 
     const uint8_t *channels;
     int num_channels;
@@ -181,7 +181,7 @@ void displaySpamStatus() {
     // Primary channels
     const uint8_t channels_primary[] = {1, 6, 11};
     // All channels
-    const uint8_t channels_all[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
+    const uint8_t channels_all[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
 
     const uint8_t *channels;
     int num_channels;

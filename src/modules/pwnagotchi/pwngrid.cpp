@@ -333,7 +333,7 @@ bool initPwngrid() {
     esp_wifi_set_promiscuous(true);
     esp_wifi_set_promiscuous_rx_cb(pwnSnifferCallback);
     // random(0, 14) could yield channel 0, which esp_wifi rejects
-    esp_wifi_set_channel(random(1, 15), WIFI_SECOND_CHAN_NONE);
+    esp_wifi_set_channel(random(1, 14), WIFI_SECOND_CHAN_NONE);
     vTaskDelay(1 / portTICK_RATE_MS);
     return true;
 }
