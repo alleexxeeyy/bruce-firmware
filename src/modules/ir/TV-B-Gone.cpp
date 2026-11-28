@@ -31,6 +31,7 @@ Distributed under Creative Commons 2.5 -- Attribution & Share Alike
 // Two regions!
 #define NA 1 // set by a HIGH on REGIONSWITCH pin
 #define EU 0 // set by a LOW on REGIONSWITCH pin
+#define RU 2 // РФ-бренды (raw power-коды)
 
 // set define to 0 to turn off debug output
 #define DEBUG 0
@@ -61,6 +62,8 @@ extern const RawIrCode *const UniversalRawCodes[];
 extern const uint8_t num_UniversalRawCodes;
 extern const uint8_t num_NAcodes;
 extern const uint8_t num_EUcodes;
+extern const RawIrCode *const RUpowerCodes[];
+extern const uint8_t num_RUcodes;
 
 uint8_t bitsleft_r = 0;
 uint8_t bits_r = 0;
@@ -255,6 +258,7 @@ void StartTvBGone() {
     options = {
         {"Region NA", [&]() { region = NA; }},
         {"Region EU", [&]() { region = EU; }},
+        {"Region RU", [&]() { region = RU; }},
     };
     addOptionToMainMenu();
 
@@ -269,6 +273,9 @@ void StartTvBGone() {
         if (region == NA) {
             displayTextLine("Sending NA codes...");
             sendParsedCodeBatch(NApowerCodes, num_NAcodes, irsend);
+        } else if (region == RU) {
+            displayTextLine("Sending RU codes...");
+            sendRawCodeBatch(RUpowerCodes, num_RUcodes, irsend);
         } else {
             displayTextLine("Sending EU codes...");
             sendParsedCodeBatch(EUpowerCodes, num_EUcodes, irsend);
