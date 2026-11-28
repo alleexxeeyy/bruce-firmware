@@ -224,6 +224,7 @@ void BruceConfig::fromFile(bool checkFS) {
     }
     if (!setting["wifiCountry"].isNull()) {
         wifiCountry = setting["wifiCountry"].as<String>();
+        if (wifiCountry != "EU" && wifiCountry != "US" && wifiCountry != "JP") wifiCountry = "RU";
     } else {
         wifiCountry = "RU";
     }

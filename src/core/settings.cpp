@@ -867,10 +867,10 @@ NTPClient timeClient(ntpUDP, ntpServer, 0, 0);
 
 void setWifiRegion() {
     std::vector<Option> options = {
-        {"RU (1-13)", []() { bruceConfig.setWifiCountry("RU"); }},
-        {"EU (1-13)", []() { bruceConfig.setWifiCountry("EU"); }},
-        {"US (1-11)", []() { bruceConfig.setWifiCountry("US"); }},
-        {"JP (1-14)", []() { bruceConfig.setWifiCountry("JP"); }},
+        {"RU (1-13)", []() { bruceConfig.setWifiCountry("RU"); applyWifiCountry(); }},
+        {"EU (1-13)", []() { bruceConfig.setWifiCountry("EU"); applyWifiCountry(); }},
+        {"US (1-11)", []() { bruceConfig.setWifiCountry("US"); applyWifiCountry(); }},
+        {"JP (1-14)", []() { bruceConfig.setWifiCountry("JP"); applyWifiCountry(); }},
         {"Back",      []() {}                                   },
     };
     String title = String("WiFi Region: ") + bruceConfig.wifiCountry;
