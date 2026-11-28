@@ -232,11 +232,13 @@ void handleUpload(
             String fullPath = uploadFolder + "/" + relativePath;
             String dirPath = fullPath.substring(0, fullPath.lastIndexOf("/"));
             if (dirPath.length() > 0) { createDirRecursive(dirPath, _webFS); }
-        RETRY:
-            request->_tempFile = _webFS.open(uploadFolder + "/" + filename, "w");
+            int attempts = 0;
+            do {
+                request->_tempFile = _webFS.open(uploadFolder + "/" + filename, "w");
+            } while (!request->_tempFile && ++attempts < 5);
             if (!request->_tempFile) {
-                // Serial.println("Failed to open file for writing: " + uploadFolder + "/" + filename);
-                goto RETRY;
+                log_e("upload: can't open %s", (uploadFolder + "/" + filename).c_str());
+                return;
             }
         }
 
