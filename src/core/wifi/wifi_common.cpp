@@ -54,9 +54,9 @@ void ensureWifiPlatform() {
 
 void applyWifiCountry() {
     static const wifi_country_t country = {
-        .cc = "US",
+        .cc = "RU",
         .schan = 1,
-        .nchan = 14,
+        .nchan = 13,
 #ifdef CONFIG_ESP_PHY_MAX_TX_POWER
         .max_tx_power = CONFIG_ESP_PHY_MAX_TX_POWER, // 20
 #endif

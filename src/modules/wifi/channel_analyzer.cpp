@@ -15,7 +15,7 @@
 #include <globals.h>
 
 // 2.4GHz channels to sweep.
-static const uint8_t CA_CHANNELS[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
+static const uint8_t CA_CHANNELS[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
 static const int CA_NCH = sizeof(CA_CHANNELS) / sizeof(CA_CHANNELS[0]);
 
 // Counters updated from the promiscuous RX callback for the *current* channel.

@@ -14,17 +14,17 @@
 #include <Arduino.h>
 #include <globals.h>
 
-static const uint8_t JD_CHANNELS[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
+static const uint8_t JD_CHANNELS[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
 static const int JD_NCH = sizeof(JD_CHANNELS) / sizeof(JD_CHANNELS[0]);
 
 // HARDWARE CONSTRAINT: the ESP32 has a single WiFi radio, so it can only be
 // tuned to one channel at a time — watching "all channels at once" is physically
 // impossible. We approximate full-band coverage by hopping rapidly with a very
-// short dwell, so a full sweep of channels 1-11 completes in ~1s. We also alert
+// short dwell, so a full sweep of channels 1-13 completes in ~1.3s. We also alert
 // the instant a deauth is seen on the current channel rather than waiting for the
 // dwell window to expire (see the sampling loop below).
 //
-// dwell per channel while hopping (ms). ~100ms * 11 channels ≈ 1.1s per sweep.
+// dwell per channel while hopping (ms). ~100ms * 13 channels ≈ 1.3s per sweep.
 static const uint16_t JD_DWELL = 100;
 
 // Counters for the current channel's dwell window.
