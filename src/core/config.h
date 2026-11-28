@@ -57,6 +57,7 @@ public:
     int wifiAtStartup = 0;
     int instantBoot = 0;
     String keyboardLang = "QWERTY"; // "QWERTY" | "AZERTY" | "QWERTZ"
+    String wifiCountry = "RU";      // "RU" | "EU" | "US" | "JP"
 
 #ifdef HAS_RGB_LED
     // Led
@@ -153,6 +154,7 @@ public:
     void validateSoundVolumeValue();
     void setWifiAtStartup(int value);
     void validateWifiAtStartupValue();
+    void setWifiCountry(const String &value);
 
 #ifdef HAS_RGB_LED
     // Led

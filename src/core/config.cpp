@@ -24,6 +24,7 @@ JsonDocument BruceConfig::toJson() const {
     setting["wifiAtStartup"] = wifiAtStartup;
     setting["instantBoot"] = instantBoot;
     setting["keyboardLang"] = keyboardLang;
+    setting["wifiCountry"] = wifiCountry;
 
 #ifdef HAS_RGB_LED
     setting["ledBright"] = ledBright;
@@ -220,6 +221,11 @@ void BruceConfig::fromFile(bool checkFS) {
         keyboardLang = setting["keyboardLang"].as<String>();
     } else {
         keyboardLang = "QWERTY";
+    }
+    if (!setting["wifiCountry"].isNull()) {
+        wifiCountry = setting["wifiCountry"].as<String>();
+    } else {
+        wifiCountry = "RU";
     }
 
 #ifdef HAS_RGB_LED
@@ -589,6 +595,12 @@ void BruceConfig::setWifiAtStartup(int value) {
 
 void BruceConfig::validateWifiAtStartupValue() {
     if (wifiAtStartup > 1) wifiAtStartup = 1;
+}
+
+void BruceConfig::setWifiCountry(const String &value) {
+    if (value == "RU" || value == "EU" || value == "US" || value == "JP") wifiCountry = value;
+    else wifiCountry = "RU";
+    saveFile();
 }
 
 #ifdef HAS_RGB_LED

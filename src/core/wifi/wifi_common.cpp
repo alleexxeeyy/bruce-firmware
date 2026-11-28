@@ -53,15 +53,26 @@ void ensureWifiPlatform() {
 }
 
 void applyWifiCountry() {
-    static const wifi_country_t country = {
-        .cc = "RU",
-        .schan = 1,
-        .nchan = 13,
+    String code = bruceConfig.wifiCountry;
+    uint8_t nchan = 13; // RU/EU
+    if (code == "US") nchan = 11;
+    else if (code == "JP") nchan = 14;
+    else if (code != "EU" && code != "RU") {
+        code = "RU";
+        nchan = 13;
+    }
+
+    wifi_country_t country = {};
+    country.cc[0] = code[0];
+    country.cc[1] = code[1];
+    country.cc[2] = '\0';
+    country.schan = 1;
+    country.nchan = nchan;
 #ifdef CONFIG_ESP_PHY_MAX_TX_POWER
-        .max_tx_power = CONFIG_ESP_PHY_MAX_TX_POWER, // 20
+    country.max_tx_power = CONFIG_ESP_PHY_MAX_TX_POWER; // 20
 #endif
-        .policy = WIFI_COUNTRY_POLICY_MANUAL
-    };
+    country.policy = WIFI_COUNTRY_POLICY_MANUAL;
+
     esp_err_t err = esp_wifi_set_country(&country);
     if (err != ESP_OK) log_e("esp_wifi_set_country failed: %s", esp_err_to_name(err));
 }

@@ -74,6 +74,8 @@ void setDimmerTimeMenu();
 
 void setClock();
 
+void setWifiRegion();
+
 void runClockLoop(bool showMenuHint = false);
 
 int gsetIrTxPin(bool set = false);

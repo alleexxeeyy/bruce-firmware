@@ -865,6 +865,18 @@ const char *ntpServer = "pool.ntp.org";
 WiFiUDP ntpUDP;
 NTPClient timeClient(ntpUDP, ntpServer, 0, 0);
 
+void setWifiRegion() {
+    std::vector<Option> options = {
+        {"RU (1-13)", []() { bruceConfig.setWifiCountry("RU"); }},
+        {"EU (1-13)", []() { bruceConfig.setWifiCountry("EU"); }},
+        {"US (1-11)", []() { bruceConfig.setWifiCountry("US"); }},
+        {"JP (1-14)", []() { bruceConfig.setWifiCountry("JP"); }},
+        {"Back",      []() {}                                   },
+    };
+    String title = String("WiFi Region: ") + bruceConfig.wifiCountry;
+    loopOptions(options, MENU_TYPE_SUBMENU, title.c_str());
+}
+
 void setClock() {
 #if defined(HAS_RTC)
     RTC_TimeTypeDef TimeStruct;
