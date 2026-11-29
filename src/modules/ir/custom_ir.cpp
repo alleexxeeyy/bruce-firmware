@@ -342,10 +342,13 @@ void sendNECextCommand(String address, String command, bool hideDefaultUI) {
     irsend.begin();
     if (!hideDefaultUI) { displayTextLine("Sending.."); }
 
-    int first_zero_byte_pos = address.indexOf("00", 2);
-    if (first_zero_byte_pos != -1) address = address.substring(0, first_zero_byte_pos);
-    first_zero_byte_pos = command.indexOf("00", 2);
-    if (first_zero_byte_pos != -1) command = command.substring(0, first_zero_byte_pos);
+    // NECext address/command carry 2 meaningful bytes padded with "00 00". Keep
+    // the first two bytes by cutting at the second space, so a zero high byte
+    // (e.g. "33 00 00 00") is not truncated to a single byte.
+    int sp = address.indexOf(' ', address.indexOf(' ') + 1);
+    if (sp != -1) address = address.substring(0, sp);
+    sp = command.indexOf(' ', command.indexOf(' ') + 1);
+    if (sp != -1) command = command.substring(0, sp);
 
     address.replace(" ", "");
     command.replace(" ", "");
