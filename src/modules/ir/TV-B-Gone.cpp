@@ -14,6 +14,8 @@ Distributed under Creative Commons 2.5 -- Attribution & Share Alike
 
 #include "TV-B-Gone.h"
 #include "WORLD_IR_CODES.h"
+#include "custom_ir.h"
+#include "projector_codes.h"
 #include "core/display.h"
 #include "core/mykeyboard.h"
 #include "core/sd_functions.h"
@@ -32,6 +34,7 @@ Distributed under Creative Commons 2.5 -- Attribution & Share Alike
 #define NA 1 // set by a HIGH on REGIONSWITCH pin
 #define EU 0 // set by a LOW on REGIONSWITCH pin
 #define RU 2 // РФ-бренды (raw power-коды)
+#define PROJ 3 // проекторы (power-коды, parsed + raw)
 
 // set define to 0 to turn off debug output
 #define DEBUG 0
@@ -238,6 +241,53 @@ void sendRawCodeBatch(const RawIrCode *const *codes, uint8_t count, IRsend &irse
     progressHandler(count, count);
 }
 
+// Projector power blast. Routed through the custom-IR sender so every Flipper
+// protocol (NEC/NECext/Sony/Samsung/Kaseikyo) and raw captures are handled by
+// the already-proven encoders instead of regenerated timing tables.
+void sendProjectorCodes() {
+    for (uint16_t i = 0; i < num_projectorPowerCodes; i++) {
+        if (check(EscPress)) {
+            returnToMenu = true;
+            break;
+        }
+
+        const ProjectorCode &pc = projectorPowerCodes[i];
+        IRCode code;
+        if (strcmp(pc.protocol, "raw") == 0) {
+            code.type = "raw";
+            code.frequency = pc.frequency;
+            code.data = pc.data;
+        } else {
+            code.protocol = pc.protocol;
+            code.address = pc.address;
+            code.command = pc.command;
+        }
+
+        progressHandler(i, num_projectorPowerCodes);
+
+        lock_ir_tx();
+        sendIRCommand(&code, true);
+        unlock_ir_tx();
+        bitsleft_r = 0;
+        delay_ten_us(20500);
+
+        if (check(SelPress)) {
+            while (check(SelPress)) vTaskDelay(10 / portTICK_PERIOD_MS);
+            displayTextLine("Paused");
+            while (!check(SelPress)) {
+                if (check(EscPress)) {
+                    returnToMenu = true;
+                    break;
+                }
+                vTaskDelay(10 / portTICK_PERIOD_MS);
+            }
+            if (returnToMenu) break;
+            while (check(SelPress)) vTaskDelay(10 / portTICK_PERIOD_MS);
+        }
+    }
+    progressHandler(num_projectorPowerCodes, num_projectorPowerCodes);
+}
+
 void StartTvBGone() {
     if (!init_ir_tx_mutex()) {
         displayRedStripe("Mutex init failed");
@@ -259,6 +309,7 @@ void StartTvBGone() {
         {"Region NA", [&]() { region = NA; }},
         {"Region EU", [&]() { region = EU; }},
         {"Region RU", [&]() { region = RU; }},
+        {"Projectors", [&]() { region = PROJ; }},
     };
     addOptionToMainMenu();
 
@@ -276,19 +327,22 @@ void StartTvBGone() {
         } else if (region == RU) {
             displayTextLine("Sending RU codes...");
             sendRawCodeBatch(RUpowerCodes, num_RUcodes, irsend);
+        } else if (region == PROJ) {
+            displayTextLine("Sending projector codes...");
+            sendProjectorCodes();
         } else {
             displayTextLine("Sending EU codes...");
             sendParsedCodeBatch(EUpowerCodes, num_EUcodes, irsend);
         }
 
-        // Send universal parsed codes if user didn't stop
-        if (!returnToMenu) {
+        // Universal TV codes are meaningless for projectors, so only chase the
+        // region blast with them for the TV regions.
+        if (region != PROJ && !returnToMenu) {
             displayTextLine("Sending universal parsed codes...");
             sendParsedCodeBatch(UniversalParsedCodes, num_UniversalParsedCodes, irsend);
         }
 
-        // Send universal raw codes if user didn't stop
-        if (!returnToMenu) {
+        if (region != PROJ && !returnToMenu) {
             displayTextLine("Sending universal raw codes...");
             sendRawCodeBatch(UniversalRawCodes, num_UniversalRawCodes, irsend);
         }
